@@ -1,24 +1,32 @@
-#!/bin/hash
+#!/usr/bin/env bash
+set -euo pipefail
 
-# update the machine
- sudo apt update
+# Update and install prerequisites
+sudo apt-get update -y
+sudo apt-get install -y git curl build-essential
 
- # install node js in the machine
- sudo apt install nodejs
+# Install Node.js (NodeSource LTS 18.x)
+curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+sudo apt-get install -y nodejs
 
- #install npm in the machine
- sudo apt intall npm
+# Clone or update repository
+REPO=https://github.com/dhruv2k02/NodeJs-Aws-Testing.git
+DEST=/home/ubuntu/project
 
- #clone the repository
- git clone https://github.com/dhruv2k02/NodeJs-Aws-Testing.git /home/ubuntu/project
+if [ -d "$DEST/.git" ]; then
+	cd "$DEST"
+	git pull --rebase
+else
+	git clone "$REPO" "$DEST"
+	cd "$DEST"
+fi
 
- # cd in the folder 
-cd home/ubuntu/project
- # npm installation
-sudo npm install
+# Install project dependencies (as current user)
+npm install
 
-sudo npm install pm2
-
-sudo npx pm2 start index.js
+# Install pm2 globally and start the app
+sudo npm install -g pm2
+pm2 start index.js --name nodejs-app
+pm2 save
 
 
