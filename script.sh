@@ -19,6 +19,6 @@ sudo npm install
 
 sudo npm install pm2
 
-npx pm2 start index.js
+sudo npx pm2 start index.js
 
 
