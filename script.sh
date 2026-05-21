@@ -10,14 +10,14 @@
  sudo apt intall npm
 
  #clone the repository
- git clone https://github.com/dhruv2k02/NodeJs-Aws-Testing.git
+ git clone https://github.com/dhruv2k02/NodeJs-Aws-Testing.git /home/ubuntu/project
 
  # cd in the folder 
-cd "NodeJs-Aws-Testing"
+cd home/ubuntu/project
  # npm installation
-npm install
+sudo npm install
 
-npm install pm2
+sudo npm install pm2
 
 npx pm2 start index.js
 
